@@ -15,6 +15,24 @@ DB_PATH = BASE_DIR / "market_cache.db"
 WATCHLIST = os.getenv("WATCHLIST", "AAPL,MSFT,NVDA,AMZN,GOOGL,META,TSLA,AMD,SPY,QQQ").split(",")
 
 app = Flask(__name__)
+_db_ready = False
+
+
+def ensure_ready():
+    global _db_ready
+    if _db_ready:
+        return
+    init_db()
+    with sqlite3.connect(DB_PATH) as conn:
+        row = conn.execute("SELECT COUNT(*) FROM screener_cache").fetchone()
+    if row and row[0] == 0:
+        refresh_cache()
+    _db_ready = True
+
+
+@app.before_request
+def bootstrap():
+    ensure_ready()
 
 
 def init_db():
