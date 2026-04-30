@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GreenMachine - Market Screener</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>GreenMachine Financial App</h1>
+    <nav>
+      <button onclick="showTab('screener')">Screener</button>
+      <button onclick="showTab('account')">Account Value</button>
+      <button onclick="showTab('stock')">Stock Detail</button>
+    </nav>
+  </header>
+
+  <section id="screener" class="tab">
+    <h2>Stock Screener</h2>
+    <div class="filters">
+      <input id="price_min" placeholder="Min Price" type="number">
+      <input id="price_max" placeholder="Max Price" type="number">
+      <input id="rsi_min" placeholder="Min RSI" type="number">
+      <input id="rsi_max" placeholder="Max RSI" type="number">
+      <input id="ps_max" placeholder="Max P/S" type="number" step="0.1">
+      <input id="pe_max" placeholder="Max P/E" type="number" step="0.1">
+      <input id="market_cap_min" placeholder="Min Market Cap" type="number">
+      <select id="sort_by">
+        <option value="day_pct">Day Rank</option>
+        <option value="week_pct">Week Rank</option>
+        <option value="month_pct">Month Rank</option>
+        <option value="year_pct">Year Rank</option>
+      </select>
+      <button onclick="loadScreener()">Run Screen</button>
+    </div>
+    <table id="screener-table"></table>
+  </section>
+
+  <section id="account" class="tab hidden">
+    <h2>Account Value Estimator</h2>
+    <p>Input starting capital and expected monthly return to project value.</p>
+    <input id="start_capital" type="number" placeholder="Starting capital" value="10000">
+    <input id="monthly_return" type="number" placeholder="Monthly % return" value="2" step="0.1">
+    <input id="months" type="number" placeholder="Months" value="24">
+    <button onclick="projectAccount()">Estimate</button>
+    <canvas id="accountChart"></canvas>
+  </section>
+
+  <section id="stock" class="tab hidden">
+    <h2>Stock Detail</h2>
+    <input id="stock_symbol" placeholder="Ticker (e.g., AAPL)" value="AAPL">
+    <button onclick="loadStock()">Load</button>
+    <div id="stock-summary"></div>
+    <canvas id="stockChart"></canvas>
+  </section>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

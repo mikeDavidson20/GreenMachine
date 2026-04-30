@@ -1,0 +1,8 @@
+body { font-family: Arial, sans-serif; margin: 20px; background: #0d1117; color: #e6edf3; }
+header { display: flex; justify-content: space-between; align-items: center; }
+button { margin: 4px; padding: 8px 12px; background: #238636; color: white; border: none; border-radius: 6px; cursor: pointer; }
+input, select { margin: 4px; padding: 6px; border-radius: 4px; }
+.hidden { display: none; }
+.filters { display: flex; flex-wrap: wrap; margin-bottom: 10px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { border: 1px solid #30363d; padding: 6px; text-align: center; }
